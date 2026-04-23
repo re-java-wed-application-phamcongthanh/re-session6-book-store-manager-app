@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sách</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/components :: header('Quản lý Danh sách Sách')}"></div>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; margin-top: 20px;">
+    <thead>
+    <tr>
+        <th>Mã sách</th>
+        <th>Tên sách</th>
+        <th>Tác giả</th>
+        <th>Giá (VND)</th>
+        <th>Thao tác</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}"
+        th:style="${book.price >= 300000} ? 'background-color: #ffcccc; font-weight: bold;' : ''">
+
+        <td th:text="${book.id}"></td>
+        <td th:text="${book.name}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.price}"></td>
+        <td>
+            <a th:href="@{/books/{id}(id=${book.id})}">Xem chi tiết</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:replace="~{fragments/components :: footer}"></div>
+
+</body>
+</html>
